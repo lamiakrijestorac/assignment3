@@ -8,6 +8,9 @@ public class CarModel implements ReadableCarModel
     private int width;
     private int height;
 
+    //Maximum car limit
+    private static final int MAX_CARS = 10;
+
     public CarModel(int width, int height)
     {
         this.width = width;
@@ -25,9 +28,19 @@ public class CarModel implements ReadableCarModel
         observers.add(observer);
     }
 
-    public void addCar(Car car)
-    {
+    public void addCar(Car car){
+        if (cars.size()>= MAX_CARS) {
+            return;
+        }
         cars.add(car);
+        notifyObservers();
+    }
+
+    public void removeCar() {
+        if (cars.isEmpty()){
+            return;
+        }
+        cars.remove(cars.size() - 1 );
         notifyObservers();
     }
 

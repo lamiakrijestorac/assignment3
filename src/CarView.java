@@ -2,6 +2,7 @@ import javax.swing.*;
 import java.awt.*;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Random;
 
 /**
  * This class represents the full view of the MVC pattern of your car simulator.
@@ -37,6 +38,9 @@ public class CarView extends JFrame
 
     JButton startButton = new JButton("Start all cars");
     JButton stopButton = new JButton("Stop all cars");
+
+    JButton addCarButton = new JButton("Add car");
+    JButton removeCarButton = new JButton("Remove car");
 
     // Constructor
     public CarView(String framename, int width, int height, CarController cc, ReadableCarModel readableCarModel)
@@ -80,6 +84,8 @@ public class CarView extends JFrame
         controlPanel.add(turboOffButton, 3);
         controlPanel.add(leftButton, 4);
         controlPanel.add(rightButton, 5);
+        controlPanel.add(addCarButton, 6);
+        controlPanel.add(removeCarButton, 7);
         controlPanel.setPreferredSize(new Dimension((X/2)+4, 200));
         this.add(controlPanel);
         controlPanel.setBackground(Color.CYAN);
@@ -129,6 +135,27 @@ public class CarView extends JFrame
         turboOffButton.addActionListener(e-> {
             carController.setTurboOff();
         } );
+
+        addCarButton.addActionListener(e -> {
+            Random random = new Random();
+
+            Car newCar;
+
+            if (random.nextBoolean()) {
+                newCar = new Volvo240(0,0,100,60,"pics/Volvo240.jpg");
+            }else{
+                newCar = new Saab95(100,0,100,60,"pics/Saab95.jpg");
+            }
+
+            newCar.setPosition(0,0);
+
+            carController.addCar(newCar);
+            //Create car
+        });
+
+        removeCarButton.addActionListener(e -> {
+            carController.removeCar();
+        });
 
         // Make the panel layout more compact
         this.pack();

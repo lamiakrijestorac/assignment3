@@ -42,6 +42,7 @@ public class CarController
     {
         this.carModel.addCar(car);
     }
+    public void removeCar(){this.carModel.removeCar();}
 
     /* Each step, the TimerListener moves all cars in the list and tells the
      * view to update its images. TODO Change this method to your needs.
